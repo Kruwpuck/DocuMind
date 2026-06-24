@@ -1,0 +1,10 @@
+{
+  "name": "documind-ai-lambda",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lambda handler for Bedrock Q&A invocation",
+  "main": "index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.0.0"
+  }
+}
