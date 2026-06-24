@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.tfstate*
+.terraform/
+cdk.out/
+
+# Assessment Documents
+DocuMind_Solution_Guide.md
+Technical_Intern_Cloud_Assessment.md
