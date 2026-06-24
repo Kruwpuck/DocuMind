@@ -32,3 +32,13 @@ variable "admin_ip" {
   description = "Your public IP CIDR for bastion SSH access (e.g. 1.2.3.4/32) — run: curl ifconfig.me"
   default     = "0.0.0.0/32"
 }
+
+variable "jwt_secret" {
+  description = "JWT signing secret — minimum 32 random chars"
+  sensitive   = true
+}
+
+variable "acm_cert_arn" {
+  description = "ACM certificate ARN for HTTPS listener — leave empty for HTTP-only demo"
+  default     = ""
+}

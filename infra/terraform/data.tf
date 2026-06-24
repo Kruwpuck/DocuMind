@@ -13,6 +13,16 @@ resource "aws_s3_bucket_public_access_block" "docs" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_server_side_encryption_configuration" "docs" {
+  bucket = aws_s3_bucket.docs.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
 resource "aws_dynamodb_table" "qa" {
   name         = "${var.project}-qa-history"
   billing_mode = "PAY_PER_REQUEST"
@@ -26,6 +36,10 @@ resource "aws_dynamodb_table" "qa" {
   attribute {
     name = "sk"
     type = "S"
+  }
+
+  server_side_encryption {
+    enabled = true
   }
 
   tags = { Name = "${var.project}-qa-history" }
@@ -50,13 +64,14 @@ resource "aws_db_instance" "pg" {
   vpc_security_group_ids = [aws_security_group.rds.id]
   multi_az               = false
   publicly_accessible    = false
+  storage_encrypted      = true
   skip_final_snapshot    = true
   tags                   = { Name = "${var.project}-pg" }
 }
 
 resource "aws_ecr_repository" "backend" {
   name                 = "${var.project}-backend"
-  image_tag_mutability = "MUTABLE"
+  image_tag_mutability = "IMMUTABLE"
 
   image_scanning_configuration {
     scan_on_push = true
