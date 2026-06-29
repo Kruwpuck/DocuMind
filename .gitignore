@@ -2,9 +2,15 @@ node_modules/
 dist/
 .env
 *.tfstate*
+*.tfvars
 .terraform/
 cdk.out/
 
 # Assessment Documents
 DocuMind_Solution_Guide.md
 Technical_Intern_Cloud_Assessment.md
+.claude/
+
+# Private dev logs (commands & notes, not for repo)
+docs/dev-logs/
+CLAUDE.md
