@@ -14,8 +14,14 @@ aws ecr get-login-password --region "$REGION" \
 echo "Building image..."
 docker build -t "${PROJECT}-backend" ./backend
 
-echo "Tagging and pushing..."
-docker tag "${PROJECT}-backend:latest" "${REPO}:latest"
-docker push "${REPO}:latest"
+IMAGE_TAG="${IMAGE_TAG:-$(git rev-parse --short HEAD)}"
 
-echo "Pushed ${REPO}:latest"
+echo "Tagging and pushing as :${IMAGE_TAG}..."
+docker tag "${PROJECT}-backend:latest" "${REPO}:${IMAGE_TAG}"
+docker push "${REPO}:${IMAGE_TAG}"
+
+echo ""
+echo "Pushed: ${REPO}:${IMAGE_TAG}"
+echo ""
+echo "Use this for terraform apply:"
+echo "  -var=\"container_image=${REPO}:${IMAGE_TAG}\""

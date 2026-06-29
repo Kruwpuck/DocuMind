@@ -4,11 +4,12 @@ resource "aws_security_group" "bastion" {
 
   # TODO: set var.admin_ip to your actual public IP — run: curl ifconfig.me
   ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [var.admin_ip]
-    description = "SSH from admin IP only"
+    from_port        = 22
+    to_port          = 22
+    protocol         = "tcp"
+    cidr_blocks      = length(regexall(":", var.admin_ip)) == 0 ? [var.admin_ip] : []
+    ipv6_cidr_blocks = length(regexall(":", var.admin_ip)) > 0 ? [var.admin_ip] : []
+    description      = "SSH from admin IP only"
   }
 
   egress {

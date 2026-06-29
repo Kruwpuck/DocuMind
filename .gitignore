@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 *.tfstate*
+*.tfvars
 .terraform/
 cdk.out/
 
