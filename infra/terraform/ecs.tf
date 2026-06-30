@@ -108,7 +108,8 @@ resource "aws_ecs_task_definition" "be" {
       { name = "BEDROCK_REGION",   value = "us-east-1" },
       { name = "BEDROCK_MODEL_ID", value = "anthropic.claude-3-haiku-20240307-v1:0" },
       { name = "S3_BUCKET",        value = aws_s3_bucket.docs.bucket },
-      { name = "DDB_TABLE",        value = aws_dynamodb_table.qa.name }
+      { name = "DDB_TABLE",        value = aws_dynamodb_table.qa.name },
+      { name = "DB_SSL",           value = "true" }
     ]
 
     secrets = [

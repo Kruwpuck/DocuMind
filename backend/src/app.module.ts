@@ -20,6 +20,13 @@ import { DocumentEntity } from './documents/document.entity';
       database: process.env.DB_NAME,
       entities: [User, DocumentEntity],
       synchronize: true, // DEV ONLY — production uses migrations
+      ssl:
+        process.env.DB_SSL === 'true'
+          ? {
+              rejectUnauthorized: true,
+              ca: require('fs').readFileSync('/app/rds-ca-bundle.pem'),
+            }
+          : false,
     }),
     AuthModule,
     DocumentsModule,
